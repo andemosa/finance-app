@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 224 30% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 30% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 30% 14%;
+
+    --primary: 230 60% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 16% 93%;
+    --secondary-foreground: 224 30% 14%;
+
+    --muted: 220 16% 93%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 220 16% 93%;
+    --accent-foreground: 224 30% 14%;
+
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 16% 90%;
+    --input: 220 16% 90%;
+    --ring: 230 60% 52%;
+
+    --radius: 0.75rem;
+
+    /* Finance tokens */
+    --income: 152 58% 42%;
+    --income-light: 152 58% 95%;
+    --expense: 0 72% 56%;
+    --expense-light: 0 72% 96%;
+    --balance: 230 60% 52%;
+    --balance-light: 230 60% 96%;
+
+    --budget-safe: 152 58% 42%;
+    --budget-warn: 36 90% 52%;
+    --budget-danger: 0 72% 56%;
+
+    /* Category colors */
+    --cat-food: 24 90% 56%;
+    --cat-transport: 230 60% 52%;
+    --cat-bills: 280 55% 52%;
+    --cat-shopping: 340 70% 56%;
+    --cat-other: 190 60% 42%;
+
+    --shadow-sm: 0 1px 2px 0 hsl(220 20% 14% / 0.04);
+    --shadow-card: 0 1px 3px 0 hsl(220 20% 14% / 0.06), 0 1px 2px -1px hsl(220 20% 14% / 0.06);
+    --shadow-md: 0 4px 6px -1px hsl(220 20% 14% / 0.07), 0 2px 4px -2px hsl(220 20% 14% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(220 20% 14% / 0.08), 0 4px 6px -4px hsl(220 20% 14% / 0.04);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  .finance-card {
+    @apply bg-card rounded-2xl p-5 transition-all duration-200;
+    box-shadow: var(--shadow-card);
+  }
+  .finance-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .budget-bar {
+    @apply h-2.5 rounded-full transition-all duration-500 ease-out;
+  }
+}
+
+@layer utilities {
+  .text-income {
+    color: hsl(var(--income));
+  }
+  .text-expense {
+    color: hsl(var(--expense));
+  }
+  .text-balance {
+    color: hsl(var(--balance));
+  }
+  .bg-income-light {
+    background-color: hsl(var(--income-light));
+  }
+  .bg-expense-light {
+    background-color: hsl(var(--expense-light));
+  }
+  .bg-balance-light {
+    background-color: hsl(var(--balance-light));
+  }
+  .bg-income {
+    background-color: hsl(var(--income));
+  }
+  .bg-expense {
+    background-color: hsl(var(--expense));
+  }
+  .bg-budget-safe {
+    background-color: hsl(var(--budget-safe));
+  }
+  .bg-budget-warn {
+    background-color: hsl(var(--budget-warn));
+  }
+  .bg-budget-danger {
+    background-color: hsl(var(--budget-danger));
+  }
+}
